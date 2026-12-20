@@ -1,4 +1,6 @@
 version: 2
+# cooldown: new releases wait a week before Dependabot proposes them, so a
+# hijacked version is usually yanked first. Security updates are not delayed.
 updates:
   # Frontend dependencies (package.json / package-lock.json)
   - package-ecosystem: npm
@@ -7,6 +9,9 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 10
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
     groups:
       npm-minor-and-patch:
         update-types: [minor, patch]
@@ -20,6 +25,9 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 10
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
     groups:
       cargo-minor-and-patch:
         update-types: [minor, patch]
@@ -32,6 +40,8 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns: ["*"]
